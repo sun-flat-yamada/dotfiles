@@ -30,7 +30,7 @@ jobs:
 
       - name: Syntax & Compilation Check
         run: |
-          python -m py_compile scripts/dotfiles.py scripts/apply-template.py scripts/install-hooks.py scripts/validate-filenames.py scripts/validate-frontmatter.py scripts/sync-permissions.py .claude/hooks/permission-guard.py tests/test-dotfiles.py tests/test-permission-guard.py tests/test-sync-permissions.py tests/test-validate-frontmatter.py
+          python -m py_compile scripts/dotfiles.py scripts/apply-template.py scripts/install-hooks.py scripts/validate-filenames.py scripts/validate-frontmatter.py scripts/sync-permissions.py .claude/hooks/permission-guard.py .claude/hooks/worktree-guard.py .claude/hooks/set-git-author.py tests/test-dotfiles.py tests/test-permission-guard.py tests/test-claude-hooks.py tests/test-sync-permissions.py tests/test-validate-frontmatter.py
 
       - name: Dotfiles Manifest & Config Validation
         run: |
@@ -41,6 +41,7 @@ jobs:
         run: |
           python tests/test-dotfiles.py -v
           python tests/test-permission-guard.py -v
+          python tests/test-claude-hooks.py -v
           python tests/test-sync-permissions.py -v
           python tests/test-validate-frontmatter.py -v
 
@@ -83,6 +84,8 @@ jobs:
           python tests/test-dotfiles.py -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tests/test-permission-guard.py -v
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tests/test-claude-hooks.py -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           python tests/test-sync-permissions.py -v
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

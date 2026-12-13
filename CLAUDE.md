@@ -26,7 +26,7 @@ tags:
 ## Commands
 - `/status`: Run `python scripts/dotfiles.py status` and `git status -sb`.
 - `/validate`: Run `python scripts/dotfiles.py validate`, `python scripts/validate-frontmatter.py`, `python scripts/validate-filenames.py`, and `python scripts/sync-permissions.py --check`.
-- `/test`: Run `python tests/test-dotfiles.py -v`, `python tests/test-permission-guard.py -v`, and `python tests/test-sync-permissions.py -v`.
+- `/test`: Run `python tests/test-dotfiles.py -v`, `python tests/test-permission-guard.py -v`, `python tests/test-claude-hooks.py -v`, and `python tests/test-sync-permissions.py -v`.
 - `/doctor`: Run `python scripts/dotfiles.py doctor`.
 - `/review`: Evaluate current branch against `.agents/agents/code-review.agent.md`.
 

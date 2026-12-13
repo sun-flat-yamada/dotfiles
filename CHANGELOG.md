@@ -5,7 +5,7 @@ category: "documentation"
 type: "changelog"
 status: "active"
 date: 2026-10-22
-updated: 2026-11-15
+updated: 2026-12-13
 lang: "en"
 tags: ["changelog", "release", "dotfiles"]
 ---
@@ -25,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Antigravity renders a glob as a word prefix only when it ends in a space and `*`; other globs become `command(regex:…)`.
 
 ### Added
+- **Claude Code session hooks** (`.claude/hooks/set-git-author.py`, `.claude/hooks/worktree-guard.py`, tests in `tests/test-claude-hooks.py`): cloud sessions commit as the owner instead of `Claude <noreply@anthropic.com>`, and local parallel sessions are kept out of the main checkout (edits to tracked files and branch-changing `git` commands are denied until the session enters a worktree). Adopted from the owner's book repositories; see `docs/guides/claude-code-settings-guide.md`.
+- **Claude Code settings**: `attribution.sessionUrl: false` (project and global) drops the `Claude-Session` trailer and session URL; the project settings also pin `language: "japanese"` and `worktree.baseRef: "fresh"` / `worktree.bgIsolation: "worktree"`.
 - **Canonical permission definition** (`.agents/permissions/permission-policy.json`) and **generator** (`scripts/sync-permissions.py` with `--check`, `--write`, `--report`, `--install-antigravity`): one tool-neutral pattern list per rule ID, rendered into each tool's own format. CI fails when a generated file drifts.
 - **New enforcement targets**: GitHub Copilot CLI (`.github/hooks/permission-guard.json`, generated `--deny-tool` / `--deny-url` flags), Kiro (`config/ai/kiro/permissions.yaml`, manifest item `ai.kiro_permissions`), and Antigravity (`.agents/hooks.json`, generated `permissions` block).
 - **Guard hook** accepts Copilot CLI and Antigravity hook payloads and answers in their formats with `--format copilot` / `--format antigravity`.
